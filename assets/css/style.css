@@ -1,3 +1,12 @@
+/* ---------- self-hosted fonts (subset: arabic + latin, the weights the site uses) ---------- */
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/smart-marketing-ai/assets/fonts/ibmplex-arabic-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;
+  src:url("/smart-marketing-ai/assets/fonts/ibmplex-arabic-600.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;
+  src:url("/smart-marketing-ai/assets/fonts/ibmplex-arabic-700.woff2") format("woff2")}
+@font-face{font-family:"Sora";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("/smart-marketing-ai/assets/fonts/sora-var.woff2") format("woff2")}
 /* ============================================================
    SMART MARKETING AI — visual system
    black / midnight navy / platinum / silver / gold / electric blue
@@ -8,7 +17,9 @@
   --bg:#05060A; --bg2:#07090F; --surface:#0A1024; --surface2:#0D1530; --surface3:#121A30;
   --fg:#EDF0F5; --fg2:#C9CFD8; --fg-strong:#FFFFFF; --muted:#8E96A3; --mute:#7B8494;
   --fg-rgb:237,240,245; --bg-rgb:5,6,10; --muted-rgb:142,150,163;
-  --accent:#E4C77B; --accent2:#C9A24B; --accent-rgb:228,199,123; --accent-ink:#0A0B10;
+  --accent:#E4C77B; --accent2:#C9A24B; --accent-rgb:228,199,123; --accent-ink:#0A0B10; --accent-text:#E4C77B;
+  --ball-hi:#EDF0F5; --ball-mid:#8E96A3; --ball-lo:#121A30;
+  --ball-s1:rgba(0,0,0,.75); --ball-s2:rgba(255,255,255,.10); --ball-s3:rgba(0,0,0,.95);
   --accent-grad:linear-gradient(135deg,#F2DCA4,var(--accent) 42%,var(--accent2));
   --blue:#4C86FF; --blue2:#8FB6FF; --blue-rgb:76,134,255;
   --ok:#8BE3B0; --bad:#FF8080;
@@ -29,7 +40,9 @@
   --bg:#F5F6F8; --bg2:#FFFFFF; --surface:#FFFFFF; --surface2:#EDF0F5; --surface3:#E3E8F0;
   --fg:#0B0E15; --fg2:#39404E; --fg-strong:#04060B; --muted:#5B6474; --mute:#6C7686;
   --fg-rgb:11,14,21; --bg-rgb:245,246,248; --muted-rgb:91,100,116;
-  --accent:#8A6A16; --accent2:#6E5310; --accent-rgb:138,106,22; --accent-ink:#FFFFFF;
+  --accent:#8A6A16; --accent2:#6E5310; --accent-rgb:138,106,22; --accent-ink:#FFFFFF; --accent-text:#6B4F0D;
+  --ball-hi:#FFFFFF; --ball-mid:#D9DFE9; --ball-lo:#EFF2F7;
+  --ball-s1:rgba(11,14,21,.16); --ball-s2:rgba(255,255,255,.92); --ball-s3:rgba(11,14,21,.22);
   --accent-grad:linear-gradient(135deg,#9A7A20,var(--accent) 42%,var(--accent2));
   --blue:#2E5FD0; --blue2:#2E5FD0; --blue-rgb:46,95,208;
   --ok:#1D7A45; --bad:#B3261E;
@@ -192,6 +205,11 @@ html[dir=ltr] .hero__veil{background:radial-gradient(58% 62% at 22% 46%,rgba(var
 @media (max-width:700px){
   .hero__veil{background:linear-gradient(180deg,rgba(var(--bg-rgb),.25) 0%,rgba(var(--bg-rgb),.62) 26%,rgba(var(--bg-rgb),.93) 44%,rgba(var(--bg-rgb),.97) 100%)}
 }
+[data-theme="light"] .hero__veil{
+  background:linear-gradient(180deg,rgba(var(--bg-rgb),.80) 0%,rgba(var(--bg-rgb),.94) 34%,rgba(var(--bg-rgb),.97) 62%,rgba(var(--bg-rgb),.99) 100%),
+             radial-gradient(58% 62% at 78% 46%,rgba(var(--bg-rgb),.97) 0%,rgba(var(--bg-rgb),.86) 44%,rgba(var(--bg-rgb),.60) 76%);
+}
+[data-theme="light"] .eyebrow{color:var(--accent-text)}
 .hero__title{
   margin:0 0 14px;font-size:clamp(40px,8.4vw,110px);line-height:.98;font-weight:700;letter-spacing:-.035em;
 }
@@ -456,11 +474,11 @@ html[data-gpu=lite] .hero::after{
   content:"";position:absolute;width:min(46vw,300px);aspect-ratio:1;border-radius:50%;
   top:18%;inset-inline-end:8%;pointer-events:none;
   background:
-    radial-gradient(circle at 34% 26%,var(--fg) 0%,var(--muted) 10%,var(--mute) 26%,var(--surface3) 48%,var(--surface3) 72%,var(--bg) 100%);
+    radial-gradient(circle at 34% 26%,var(--ball-hi) 0%,var(--ball-mid) 12%,var(--ball-lo) 46%,var(--ball-lo) 74%,var(--bg) 100%);
   box-shadow:
-    inset -18px -26px 54px rgba(0,0,0,.75),
-    inset 12px 14px 40px rgba(255,255,255,.10),
-    0 60px 110px -50px rgba(0,0,0,.95),
+    inset -18px -26px 54px var(--ball-s1),
+    inset 12px 14px 40px var(--ball-s2),
+    0 60px 110px -50px var(--ball-s3),
     0 0 0 1px rgba(var(--fg-rgb),.07),
     0 0 0 26px rgba(var(--fg-rgb),.022),
     0 0 0 64px rgba(var(--fg-rgb),.012);

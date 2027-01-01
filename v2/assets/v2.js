@@ -24,6 +24,24 @@
   });
   syncTheme();
 
+  /* ---------- wishlist (local only) ---------- */
+  var WKEY = "sma_v2_wish";
+  function readWish(){ try{ return JSON.parse(localStorage.getItem(WKEY) || "{}"); }catch(e){ return {}; } }
+  function paintWish(){
+    var w = readWish();
+    document.querySelectorAll("[data-wish]").forEach(function(b){
+      b.setAttribute("aria-pressed", w[b.getAttribute("data-wish")] ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-wish]"); if(!b) return;
+    var k = b.getAttribute("data-wish"), w = readWish();
+    if(w[k]) delete w[k]; else w[k] = 1;
+    try{ localStorage.setItem(WKEY, JSON.stringify(w)); }catch(err){}
+    paintWish();
+  });
+  paintWish();
+
   var PRODUCTS = {};
   document.querySelectorAll("[data-add]").forEach(function(b){ PRODUCTS[b.getAttribute("data-add")] = true; });
 
