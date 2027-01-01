@@ -523,3 +523,6 @@ h1,h2{text-wrap:balance;line-height:1.34;word-spacing:.04em;overflow-wrap:break-
 .ticks{list-style:none;padding:0;display:grid;gap:8px}
 .ticks li{position:relative;padding-inline-start:22px;font-size:15px;line-height:1.7;color:var(--muted)}
 .ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+
+/* JS-off: the script-set logo has no src; show only the noscript copy */
+html:not(.js) img[data-dark-src]{display:none}
