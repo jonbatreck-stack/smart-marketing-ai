@@ -90,7 +90,7 @@
     var rows = keys.map(function(k){
       var it = c[k];
       return '<div class="cart-line"><div class="cart-line__g">◇</div>'+
-        '<div><div class="cart-line__t">'+nameOf(k,it)+'</div><div class="cart-line__m">'+T.demo+' '+it.p+' EGP</div></div>'+
+        '<div><div class="cart-line__t">'+nameOf(k,it)+(it.player?' · ID '+it.player:'')+'</div><div class="cart-line__m">'+(it.p>0?T.demo+' '+it.p+' EGP':(LANG==="ar"?"السعر يتأكد قبل الدفع":"Price confirmed before payment"))+'</div></div>'+
         '<div class="qty"><button data-dec="'+k+'" aria-label="-">−</button><span>'+it.q+'</span><button data-inc="'+k+'" aria-label="+">+</button></div>'+
         '<button class="btn btn--ghost" data-del="'+k+'">'+T.remove+'</button></div>';
     }).join("");
@@ -131,6 +131,59 @@
       save(cc); return;
     }
   });
+
+  /* ---------- top-up: Player ID is required before anything is added ---------- */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-topup-add]"); if(!b) return;
+    var box = b.closest("details"); if(!box) return;
+    var inp = box.querySelector("[data-player-input]");
+    var err = box.querySelector("[data-perr]");
+    var v = (inp && inp.value || "").replace(/\s/g, "");
+    if(!/^[0-9]{8,12}$/.test(v)){
+      if(err) err.textContent = box.getAttribute("data-err") || "Player ID required";
+      if(inp) inp.focus();
+      return;
+    }
+    if(err) err.textContent = "";
+    var key = b.getAttribute("data-topup-add").replace(":", "-");
+    var name = b.getAttribute("data-name") || key;
+    var c = read();
+    if(!c[key]) c[key] = { t: name, p: 0, q: 0, player: v };
+    c[key].q += 1; c[key].player = v;
+    save(c);
+    b.textContent = LANG === "ar" ? "اتضاف ✓" : "Added ✓";
+    setTimeout(function(){ b.textContent = LANG === "ar" ? "أضف للطلب" : "Add to order"; }, 1200);
+  });
+
+  /* ---------- order (not a gateway): posts to one endpoint, never claims payment ---------- */
+  var ORDER_ENDPOINT = "";
+  var orderForm = document.querySelector("[data-order]");
+  if(orderForm){
+    orderForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var errEl = orderForm.querySelector("[data-oerr]");
+      var state = orderForm.querySelector("[data-order-state]");
+      var player = (orderForm.querySelector('[name="player"]').value || "").replace(/\s/g, "");
+      var phone = (orderForm.querySelector('[name="phone"]').value || "").trim();
+      if(!/^[0-9]{8,12}$/.test(player)){ if(errEl) errEl.textContent = LANG === "ar" ? "Player ID مش صح — أرقام من 8 لـ12." : "Player ID must be 8-12 digits."; return; }
+      if(!/^[0-9+ ]{8,16}$/.test(phone)){ if(errEl) errEl.textContent = LANG === "ar" ? "رقم الموبايل مش صح." : "Mobile number looks wrong."; return; }
+      if(errEl) errEl.textContent = "";
+      var payload = {
+        name: orderForm.querySelector('[name="name"]').value,
+        phone: phone, player: player,
+        method: (orderForm.querySelector('input[name="method"]:checked') || {}).value || "",
+        cart: read(), lang: LANG, at: new Date().toISOString()
+      };
+      if(!ORDER_ENDPOINT){
+        if(state){ state.textContent = LANG === "ar" ? "استقبال الطلبات مش موصول" : "Order intake is not connected"; state.className = "pill pill--off"; }
+        if(errEl) errEl.textContent = LANG === "ar" ? "مفيش استقبال للطلبات لسه — الطلب مبعوتش." : "No order intake yet — nothing was sent.";
+        return;
+      }
+      fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function(r){ if(!r.ok) throw new Error("bad"); if(state){ state.textContent = LANG === "ar" ? "وصلنا طلبك" : "Order received"; state.className = "pill pill--status s-awaiting_payment"; } })
+        .catch(function(){ if(errEl) errEl.textContent = LANG === "ar" ? "الإرسال فشل — جرّب تاني." : "Sending failed — try again."; });
+    });
+  }
 
   /* catalog filters + search */
   var grid = document.querySelector("[data-grid]");
