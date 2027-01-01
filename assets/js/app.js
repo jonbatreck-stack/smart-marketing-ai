@@ -368,6 +368,16 @@
   function boot(){
     $("#langBtn").addEventListener("click", function(){ setLang(lang==="ar"?"en":"ar"); });
 
+    /* ---------------- logo: only the variant the theme needs ---------------- */
+    function applyLogo(){
+      var light = D.documentElement.getAttribute("data-theme")==="light";
+      document.querySelectorAll("img[data-dark-src]").forEach(function(img){
+        var want = light ? img.getAttribute("data-light-src") : img.getAttribute("data-dark-src");
+        if(want && img.getAttribute("src")!==want) img.setAttribute("src",want);
+      });
+    }
+    applyLogo();
+
     /* ---------------- theme ---------------- */
     var themeBtn = $("#themeBtn");
     if(themeBtn){
@@ -378,6 +388,7 @@
       themeBtn.addEventListener("click", function(){
         var nx = D.documentElement.getAttribute("data-theme")==="light" ? "dark" : "light";
         D.documentElement.setAttribute("data-theme", nx);
+        applyLogo();
         try{ localStorage.setItem("sma-theme", nx); }catch(e){}
         syncTheme();
       });

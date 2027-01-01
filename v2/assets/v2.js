@@ -6,6 +6,17 @@
     ? {empty:"السلة فاضية.", remove:"احذف", total:"الإجمالي", demo:"سعر تجريبي", notConn:"الدفع مش موصول — محتاج مزوّد دفع معتمد.", toCheckout:"كمّل الطلب", cont:"تصفح المنتجات", item:"منتج"}
     : {empty:"Your cart is empty.", remove:"Remove", total:"Subtotal", demo:"Demo price", notConn:"Payment is not connected — it needs an approved provider.", toCheckout:"Continue", cont:"Browse products", item:"item"};
 
+  /* ---------- logo: only the variant the theme needs ---------- */
+  function applyLogo(){
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    document.querySelectorAll("img[data-dark-src]").forEach(function(img){
+      var want = light ? img.getAttribute("data-light-src") : img.getAttribute("data-dark-src");
+      if(want && img.getAttribute("src") !== want) img.setAttribute("src", want);
+    });
+  }
+  applyLogo();
+  if(window.MutationObserver) new MutationObserver(applyLogo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
   /* ---------- theme ---------- */
   function syncTheme(){
     var b = document.querySelector("[data-theme-toggle]"); if(!b) return;
