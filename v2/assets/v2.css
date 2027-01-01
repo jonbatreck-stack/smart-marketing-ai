@@ -1,3 +1,5 @@
+@font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;
+  src:url("/smart-marketing-ai/assets/fonts/amiri-700.woff2") format("woff2")}
 @font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:700;font-display:swap;
   src:url("/smart-marketing-ai/assets/fonts/aref-ruqaa-700.woff2") format("woff2")}
 /* ---------- self-hosted fonts (subset: arabic + latin, the weights the site uses) ---------- */
@@ -72,7 +74,8 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 html[dir=ltr] body{font-family:"Sora",system-ui,sans-serif;line-height:1.7;font-size:15.5px}
-h1,h2,h3,h4{font-family:"Aref Ruqaa","IBM Plex Sans Arabic",system-ui,serif;line-height:1.25;margin:0}
+h1,h2{font-family:"Aref Ruqaa","IBM Plex Sans Arabic",system-ui,serif;line-height:1.25;margin:0}
+h3,h4{font-family:"Amiri","IBM Plex Sans Arabic",system-ui,serif;font-weight:700}
 html[dir=ltr] h1,html[dir=ltr] h2,html[dir=ltr] h3,html[dir=ltr] h4{font-family:"Sora",sans-serif;letter-spacing:-.02em}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -426,3 +429,35 @@ fieldset.field>legend{font-size:12.5px;color:var(--fg2);opacity:.75;padding:0}
 [data-sec="support"]{--sec:var(--warn)}
 [data-sec] .packs th{color:var(--sec)}
 [data-sec] .eyebrow{color:var(--sec)}
+
+/* ============================================================
+   section scenes · one spacing scale · calmer rules
+   ============================================================ */
+.band{position:relative;margin:0;border-block:1px solid var(--line2);background:var(--bg2);overflow:hidden}
+.band__art{position:relative;height:clamp(148px,33vw,208px)}
+.band__art::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 18% 18%,rgba(var(--blue-rgb),.16),transparent 62%),
+    radial-gradient(90% 80% at 86% 92%,rgba(var(--accent-rgb),.11),transparent 64%),
+    var(--bg2)}
+.band__cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s var(--ease)}
+.band__cv.is-ready{opacity:1}
+.band__ico{position:absolute;inset-block-end:10px;inset-inline-end:14px;font-size:20px;color:var(--muted);opacity:.45}
+html:not(.js) .band__cv{display:none}
+@media (prefers-reduced-motion:reduce){ .band__cv{display:none} }
+
+/* one vertical rhythm, softer hairlines, no stacked shadows */
+:root{--sp1:6px;--sp2:10px;--sp3:16px;--sp4:24px;--sp5:36px;--sp6:56px}
+.sec{padding-block:var(--sp6)}
+.pagehead{padding-block:var(--sp5) var(--sp3)}
+.grid{gap:var(--sp3)}
+.card__body{padding:var(--sp3);gap:var(--sp2)}
+.panel{gap:var(--sp3);padding:clamp(18px,2.4vw,26px)}
+h1{line-height:1.14}
+h2{line-height:1.22}
+h3,h4{line-height:1.32}
+.lead{margin-top:var(--sp2);line-height:1.75}
+.notice{margin-bottom:var(--sp4)}
+.acc{margin-bottom:var(--sp2)}
+.pill{border-color:var(--line)}
+.card{box-shadow:none}
