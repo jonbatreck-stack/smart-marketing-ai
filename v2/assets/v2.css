@@ -18,13 +18,13 @@
 :root{
   color-scheme:dark;
   /* surfaces */
-  --bg:#05060A; --bg2:#080B14; --surface:#0A1024; --surface2:#0D1530; --surface3:#111A33;
+  --bg:#03050B; --bg2:#050914; --surface:#0A1128; --surface2:#14224C; --surface3:#1B2A5E;
   /* text */
   --fg:#EDF0F5; --fg2:#C9CFD8; --fg-strong:#FFFFFF; --muted:#8E96A3; --mute:#7B8494;
   --fg-rgb:237,240,245; --muted-rgb:142,150,163;
   /* accent */
-  --accent:#E4C77B; --accent2:#C9A24B; --accent-rgb:228,199,123; --accent-ink:#0A0B10; --accent-text:#E4C77B;
-  --accent-grad:linear-gradient(135deg,#F2DCA4,var(--accent) 45%,var(--accent2));
+  --accent:#C9A45C; --accent2:#9A7A3C; --accent-rgb:201,164,92; --accent-ink:#1A1407; --accent-text:#ECD29A;
+  --accent-grad:linear-gradient(135deg,#ECD29A,var(--accent) 45%,var(--accent2));
   /* signals */
   --blue:#4C86FF; --blue-rgb:76,134,255;
   --ok:#8BE3B0; --ok-rgb:139,227,176;
@@ -32,11 +32,11 @@
   --warn:#F0C674; --warn-rgb:240,198,116;
   /* lines + surfaces derived from --fg-rgb so they follow the theme */
   --line:rgba(var(--fg-rgb),.10); --line2:rgba(var(--fg-rgb),.055); --line3:rgba(var(--fg-rgb),.22);
-  --nav-bg:rgba(5,6,10,.86);
+  --nav-bg:rgba(4,7,15,.86);
   --card-grad:linear-gradient(180deg,rgba(var(--fg-rgb),.03),rgba(var(--fg-rgb),.006));
   --tile-grad:linear-gradient(180deg,rgba(var(--fg-rgb),.025),transparent);
   --panel-grad:linear-gradient(180deg,rgba(var(--fg-rgb),.03),transparent);
-  --media-grad:radial-gradient(70% 70% at 50% 40%,#111A33,#070A12 75%);
+  --media-grad:radial-gradient(70% 70% at 50% 40%,#14224C,#050914 75%);
   --fill:rgba(var(--fg-rgb),.035); --fill2:rgba(var(--fg-rgb),.055);
   --shadow:0 10px 30px -14px rgba(0,0,0,.6);
   /* legacy aliases — old rules keep working and now follow the theme */
@@ -461,3 +461,25 @@ h3,h4{line-height:1.32}
 .acc{margin-bottom:var(--sp2)}
 .pill{border-color:var(--line)}
 .card{box-shadow:none}
+
+/* accent palettes — a second switch next to dark/light, saved locally */
+[data-accent="blue"]{--accent:#2F7BFF;--accent2:#1F5FD0;--accent-rgb:47,123,255;--accent-text:#6FB1FF;
+  --accent-grad:linear-gradient(135deg,#6FB1FF,var(--accent) 45%,var(--accent2))}
+[data-theme="light"][data-accent="blue"]{--accent:#1F5FD0;--accent2:#16409A;--accent-rgb:31,95,208;--accent-text:#16409A}
+[data-accent="teal"]{--accent:#3FB6A8;--accent2:#2A8C81;--accent-rgb:63,182,168;--accent-text:#8FDCD2;
+  --accent-grad:linear-gradient(135deg,#8FDCD2,var(--accent) 45%,var(--accent2))}
+[data-theme="light"][data-accent="teal"]{--accent:#2A8C81;--accent2:#1E6A62;--accent-rgb:42,140,129;--accent-text:#1E6A62}
+
+/* brand mark */
+.brand__img{width:30px;height:30px;display:block;object-fit:contain;flex:0 0 auto}
+
+/* home hero: the logo first, then the email gate */
+.homehero{display:grid;gap:var(--sp4);justify-items:center;text-align:center;
+  padding-block:clamp(26px,6vw,54px) var(--sp4)}
+.homehero__logo{width:min(70vw,300px);height:auto;display:block;mix-blend-mode:screen}
+[data-theme="light"] .homehero__logo{mix-blend-mode:normal;background:#05060A;padding:10px;border-radius:6px}
+.gate{display:grid;gap:var(--sp2);width:min(100%,420px);border:1px solid var(--line);
+  background:var(--card-grad);padding:var(--sp4);border-radius:var(--r);text-align:start}
+.gate h2{font-size:clamp(18px,4.6vw,24px);margin:0}
+.gate .hint{margin:0}
+.btn--full{width:100%}

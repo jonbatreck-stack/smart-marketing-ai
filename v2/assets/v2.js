@@ -24,6 +24,19 @@
   });
   syncTheme();
 
+  /* ---------- accent palette switch ---------- */
+  (function(){
+    var ORDER = ["gold", "blue", "teal"];
+    var btn = document.querySelector("[data-accent-btn]");
+    if(!btn) return;
+    btn.addEventListener("click", function(){
+      var cur = document.documentElement.getAttribute("data-accent") || "gold";
+      var nx = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
+      document.documentElement.setAttribute("data-accent", nx);
+      try{ localStorage.setItem("sma_accent", nx); }catch(e){}
+    });
+  })();
+
   /* ---------- wishlist (local only) ---------- */
   var WKEY = "sma_v2_wish";
   function readWish(){ try{ return JSON.parse(localStorage.getItem(WKEY) || "{}"); }catch(e){ return {}; } }
