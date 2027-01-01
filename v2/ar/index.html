@@ -24,7 +24,7 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="nav">
   <div class="nav__in">
-    <a class="brand" href="/smart-marketing-ai/v2/ar/"><img class="brand__img" src="/smart-marketing-ai/assets/img/logo-mark.webp" alt="" width="30" height="30"><span>SMART <b>MARKETING</b> <i>AI</i></span></a>
+    <a class="brand" href="/smart-marketing-ai/v2/ar/"><img class="brand__img logo-a" src="/smart-marketing-ai/assets/img/logo-mark.webp" alt="" width="30" height="30"><img class="brand__img logo-b" src="/smart-marketing-ai/assets/img/logo-mark-light.webp" alt="" width="30" height="30"><span>SMART <b>MARKETING</b> <i>AI</i></span></a>
     <nav class="tabs" aria-label="التنقل الرئيسي"><ul class="tabs__l"><li><a class="tab" href="/smart-marketing-ai/v2/ar/gaming/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="9" rx="4"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.4" r=".9" fill="currentColor" stroke="none"/></svg><span>المنصة</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/services/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4 12.5 12 17l8-4.5"/></svg><span>الخدمات</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/portfolio/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 10.5h17M9 5.5V4h6v1.5"/></svg><span>أعمالنا</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/account/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>حسابي</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/support/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg><span>الدعم</span></a></li></ul></nav>
     <div class="nav__end">
       <button class="icon-btn icon-btn--sq accent-btn" type="button" data-accent-btn aria-label="تغيير لون الموقع" title="تغيير لون الموقع"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="12" cy="16" r="3.2"/></svg></button>
@@ -38,14 +38,112 @@
 <main id="main">
 
 <section class="homehero wrap">
-    <img class="homehero__logo" src="/smart-marketing-ai/assets/img/logo.webp" alt="Smart Marketing AI" width="520" height="346" fetchpriority="high">
+    <img class="homehero__logo logo-a" src="/smart-marketing-ai/assets/img/logo.webp" alt="Smart Marketing AI" width="520" height="346" fetchpriority="high">
+    <img class="homehero__logo logo-b" src="/smart-marketing-ai/assets/img/logo-light.webp" alt="Smart Marketing AI" width="520" height="346">
     <form class="gate" data-gate>
       <h2>سجّل دخولك بالإيميل فقط</h2>
       <label class="field"><span>الإيميل</span><input class="input" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <button class="btn btn--gold btn--full" type="submit" disabled>دخول</button>
+      <button class="btn btn--line btn--full" type="submit" disabled>دخول</button>
       <p class="hint">الحساب مش موصول — محتاج إعداد Firebase. الدخول شغال بس بعد الربط.</p>
-      <a class="btn btn--line btn--full" href="#sections">دخول إلى الأقسام</a>
+      <a class="btn btn--gold btn--full" href="#hub">دخول إلى الأقسام</a>
     </form>
+  </section>
+  <section class="hub wrap" id="hub">
+    <h2 class="hub__t">18 قسم</h2>
+    <p class="hub__s">اختار القسم اللي محتاجه — كل قسم بيشرح نفسه من غير كلام زيادة.</p>
+    <div class="hub__grid">
+      <a class="hubcard" href="/smart-marketing-ai/v2/ar/">
+        <span class="hubcard__n">01</span>
+        <span class="hubcard__i" aria-hidden="true">◇</span>
+        <h3>المركز</h3>
+        <p>كل الأقسام في مكان واحد.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/gaming/">
+        <span class="hubcard__n">02</span>
+        <span class="hubcard__i" aria-hidden="true">◈</span>
+        <h3>السوق</h3>
+        <p>منتجات رقمية للألعاب بأسعار معلَنة.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/topup/">
+        <span class="hubcard__n">03</span>
+        <span class="hubcard__i" aria-hidden="true">◉</span>
+        <h3>الشحن</h3>
+        <p>شحن ألعاب بـPlayer ID — من غير باسورد.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/account/">
+        <span class="hubcard__n">04</span>
+        <span class="hubcard__i" aria-hidden="true">◍</span>
+        <h3>الحسابات</h3>
+        <p>طلبات حسابات بمراجعة يدوية.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/web/">
+        <span class="hubcard__n">05</span>
+        <span class="hubcard__i" aria-hidden="true">▤</span>
+        <h3>المواقع</h3>
+        <p>مواقع ومتاجر وصفحات هبوط.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/apps/">
+        <span class="hubcard__n">06</span>
+        <span class="hubcard__i" aria-hidden="true">▣</span>
+        <h3>التطبيقات</h3>
+        <p>تطبيقات ويب وموبايل.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/design/">
+        <span class="hubcard__n">07</span>
+        <span class="hubcard__i" aria-hidden="true">◫</span>
+        <h3>التصميمات</h3>
+        <p>تصميم بصري وهوية.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/social/">
+        <span class="hubcard__n">08</span>
+        <span class="hubcard__i" aria-hidden="true">◔</span>
+        <h3>السوشيال</h3>
+        <p>إدارة حسابات ومحتوى.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/">
+        <span class="hubcard__n">09</span>
+        <span class="hubcard__i" aria-hidden="true">◆</span>
+        <h3>الخدمات</h3>
+        <p>عشرة مسارات تحت سقف واحد.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/ai/">
+        <span class="hubcard__n">10</span>
+        <span class="hubcard__i" aria-hidden="true">◈</span>
+        <h3>الأنظمة</h3>
+        <p>أتمتة وربط أدوات.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/about/">
+        <span class="hubcard__n">11</span>
+        <span class="hubcard__i" aria-hidden="true">▷</span>
+        <h3>طريقة العمل</h3>
+        <p>من البحث للتحسين في ست مراحل.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/portfolio/">
+        <span class="hubcard__n">12</span>
+        <span class="hubcard__i" aria-hidden="true">▦</span>
+        <h3>أعمالنا</h3>
+        <p>نماذج معلَّمة كبيانات تجريبية.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/about/">
+        <span class="hubcard__n">13</span>
+        <span class="hubcard__i" aria-hidden="true">○</span>
+        <h3>ليه إحنا</h3>
+        <p>قرارات على بيانات، مش إحساس.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/ai/">
+        <span class="hubcard__n">14</span>
+        <span class="hubcard__i" aria-hidden="true">◎</span>
+        <h3>الذكاء الاصطناعي</h3>
+        <p>أدوات بتشتغل جوه الشغل نفسه.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/faq/">
+        <span class="hubcard__n">15</span>
+        <span class="hubcard__i" aria-hidden="true">◌</span>
+        <h3>الثقة</h3>
+        <p>أسئلة صريحة وأجوبة صريحة.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/services/seo/">
+        <span class="hubcard__n">16</span>
+        <span class="hubcard__i" aria-hidden="true">◮</span>
+        <h3>النمو</h3>
+        <p>سيو وتحليلات وقياس.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/contact/">
+        <span class="hubcard__n">17</span>
+        <span class="hubcard__i" aria-hidden="true">✳</span>
+        <h3>تواصل</h3>
+        <p>ابعت اللي محتاجه.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/ar/support/">
+        <span class="hubcard__n">18</span>
+        <span class="hubcard__i" aria-hidden="true">◕</span>
+        <h3>الدعم</h3>
+        <p>تذاكر وتتبع — التصميم جاهز.</p>
+      </a>
+    </div>
   </section>
   <section class="hero" id="sections">
     <div class="wrap hero__in">

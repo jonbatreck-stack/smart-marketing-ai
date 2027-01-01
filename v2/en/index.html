@@ -24,7 +24,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav__in">
-    <a class="brand" href="/smart-marketing-ai/v2/en/"><img class="brand__img" src="/smart-marketing-ai/assets/img/logo-mark.webp" alt="" width="30" height="30"><span>SMART <b>MARKETING</b> <i>AI</i></span></a>
+    <a class="brand" href="/smart-marketing-ai/v2/en/"><img class="brand__img logo-a" src="/smart-marketing-ai/assets/img/logo-mark.webp" alt="" width="30" height="30"><img class="brand__img logo-b" src="/smart-marketing-ai/assets/img/logo-mark-light.webp" alt="" width="30" height="30"><span>SMART <b>MARKETING</b> <i>AI</i></span></a>
     <nav class="tabs" aria-label="Main navigation"><ul class="tabs__l"><li><a class="tab" href="/smart-marketing-ai/v2/en/gaming/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="9" rx="4"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.4" r=".9" fill="currentColor" stroke="none"/></svg><span>Platform</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/en/services/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4 12.5 12 17l8-4.5"/></svg><span>Services</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/en/portfolio/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 10.5h17M9 5.5V4h6v1.5"/></svg><span>Work</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/en/account/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Account</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/en/support/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg><span>Support</span></a></li></ul></nav>
     <div class="nav__end">
       <button class="icon-btn icon-btn--sq accent-btn" type="button" data-accent-btn aria-label="Change site colour" title="Change site colour"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="12" cy="16" r="3.2"/></svg></button>
@@ -38,14 +38,112 @@
 <main id="main">
 
 <section class="homehero wrap">
-    <img class="homehero__logo" src="/smart-marketing-ai/assets/img/logo.webp" alt="Smart Marketing AI" width="520" height="346" fetchpriority="high">
+    <img class="homehero__logo logo-a" src="/smart-marketing-ai/assets/img/logo.webp" alt="Smart Marketing AI" width="520" height="346" fetchpriority="high">
+    <img class="homehero__logo logo-b" src="/smart-marketing-ai/assets/img/logo-light.webp" alt="Smart Marketing AI" width="520" height="346">
     <form class="gate" data-gate>
       <h2>Sign in with your email only</h2>
       <label class="field"><span>Email</span><input class="input" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <button class="btn btn--gold btn--full" type="submit" disabled>Sign in</button>
+      <button class="btn btn--line btn--full" type="submit" disabled>Sign in</button>
       <p class="hint">Account is not connected — it needs a Firebase setup. Sign-in works once it is linked.</p>
-      <a class="btn btn--line btn--full" href="#sections">Enter the sections</a>
+      <a class="btn btn--gold btn--full" href="#hub">Enter the sections</a>
     </form>
+  </section>
+  <section class="hub wrap" id="hub">
+    <h2 class="hub__t">18 sections</h2>
+    <p class="hub__s">Pick the section you need — each one explains itself without filler.</p>
+    <div class="hub__grid">
+      <a class="hubcard" href="/smart-marketing-ai/v2/en/">
+        <span class="hubcard__n">01</span>
+        <span class="hubcard__i" aria-hidden="true">◇</span>
+        <h3>Hub</h3>
+        <p>Every section in one place.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/gaming/">
+        <span class="hubcard__n">02</span>
+        <span class="hubcard__i" aria-hidden="true">◈</span>
+        <h3>Market</h3>
+        <p>Gaming digital products, prices stated.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/topup/">
+        <span class="hubcard__n">03</span>
+        <span class="hubcard__i" aria-hidden="true">◉</span>
+        <h3>Top-up</h3>
+        <p>Game top-up by Player ID — never a password.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/account/">
+        <span class="hubcard__n">04</span>
+        <span class="hubcard__i" aria-hidden="true">◍</span>
+        <h3>Accounts</h3>
+        <p>Account requests, reviewed by hand.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/web/">
+        <span class="hubcard__n">05</span>
+        <span class="hubcard__i" aria-hidden="true">▤</span>
+        <h3>Websites</h3>
+        <p>Sites, stores and landing pages.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/apps/">
+        <span class="hubcard__n">06</span>
+        <span class="hubcard__i" aria-hidden="true">▣</span>
+        <h3>Apps</h3>
+        <p>Web and mobile applications.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/design/">
+        <span class="hubcard__n">07</span>
+        <span class="hubcard__i" aria-hidden="true">◫</span>
+        <h3>Designs</h3>
+        <p>Visual design and identity.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/social/">
+        <span class="hubcard__n">08</span>
+        <span class="hubcard__i" aria-hidden="true">◔</span>
+        <h3>Social</h3>
+        <p>Accounts and content, managed.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/">
+        <span class="hubcard__n">09</span>
+        <span class="hubcard__i" aria-hidden="true">◆</span>
+        <h3>Services</h3>
+        <p>Ten tracks under one roof.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/ai/">
+        <span class="hubcard__n">10</span>
+        <span class="hubcard__i" aria-hidden="true">◈</span>
+        <h3>Systems</h3>
+        <p>Automation and connected tools.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/about/">
+        <span class="hubcard__n">11</span>
+        <span class="hubcard__i" aria-hidden="true">▷</span>
+        <h3>Process</h3>
+        <p>Search to optimisation, in six stages.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/portfolio/">
+        <span class="hubcard__n">12</span>
+        <span class="hubcard__i" aria-hidden="true">▦</span>
+        <h3>Portfolio</h3>
+        <p>Marked demonstration work.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/about/">
+        <span class="hubcard__n">13</span>
+        <span class="hubcard__i" aria-hidden="true">○</span>
+        <h3>Why us</h3>
+        <p>Decisions on data, not instinct.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/ai/">
+        <span class="hubcard__n">14</span>
+        <span class="hubcard__i" aria-hidden="true">◎</span>
+        <h3>AI</h3>
+        <p>Tools working inside the work itself.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/faq/">
+        <span class="hubcard__n">15</span>
+        <span class="hubcard__i" aria-hidden="true">◌</span>
+        <h3>Trust</h3>
+        <p>Straight questions, straight answers.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/services/seo/">
+        <span class="hubcard__n">16</span>
+        <span class="hubcard__i" aria-hidden="true">◮</span>
+        <h3>Growth</h3>
+        <p>SEO, analytics and measurement.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/contact/">
+        <span class="hubcard__n">17</span>
+        <span class="hubcard__i" aria-hidden="true">✳</span>
+        <h3>Contact</h3>
+        <p>Send what you need.</p>
+      </a><a class="hubcard" href="/smart-marketing-ai/v2/en/support/">
+        <span class="hubcard__n">18</span>
+        <span class="hubcard__i" aria-hidden="true">◕</span>
+        <h3>Support</h3>
+        <p>Tickets and tracking — the design is ready.</p>
+      </a>
+    </div>
   </section>
   <section class="hero" id="sections">
     <div class="wrap hero__in">

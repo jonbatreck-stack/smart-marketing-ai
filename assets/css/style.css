@@ -577,3 +577,11 @@ html.is-stalled .wf__track{flex-wrap:wrap}
 h1,h2{font-family:"Aref Ruqaa","IBM Plex Sans Arabic",system-ui,serif}
 h3,h4{font-family:"Amiri","IBM Plex Sans Arabic",system-ui,serif}
 html[dir=ltr] h1,html[dir=ltr] h2,html[dir=ltr] h3,html[dir=ltr] h4{font-family:var(--font-en)}
+
+/* logo per theme, no filters */
+.logo-a{display:block}
+.logo-b{display:none}
+[data-theme="light"] .logo-a{display:none}
+[data-theme="light"] .logo-b{display:block}
+/* display headings: balanced lines, no mid-word breaks */
+h1,h2{text-wrap:balance;overflow-wrap:break-word;hyphens:none;word-spacing:.04em}
