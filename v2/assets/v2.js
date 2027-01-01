@@ -152,7 +152,7 @@
     c[key].q += 1; c[key].player = v;
     save(c);
     b.textContent = LANG === "ar" ? "اتضاف ✓" : "Added ✓";
-    setTimeout(function(){ b.textContent = LANG === "ar" ? "أضف للطلب" : "Add to order"; }, 1200);
+    setTimeout(function(){ b.textContent = LANG === "ar" ? "أضف للسلة" : "Add to cart"; }, 1200);
   });
 
   /* ---------- order (not a gateway): posts to one endpoint, never claims payment ---------- */
@@ -165,9 +165,10 @@
       var state = orderForm.querySelector("[data-order-state]");
       var player = (orderForm.querySelector('[name="player"]').value || "").replace(/\s/g, "");
       var phone = (orderForm.querySelector('[name="phone"]').value || "").trim();
-      if(!/^[0-9]{8,12}$/.test(player)){ if(errEl) errEl.textContent = LANG === "ar" ? "Player ID مش صح — أرقام من 8 لـ12." : "Player ID must be 8-12 digits."; return; }
-      if(!/^[0-9+ ]{8,16}$/.test(phone)){ if(errEl) errEl.textContent = LANG === "ar" ? "رقم الموبايل مش صح." : "Mobile number looks wrong."; return; }
-      if(errEl) errEl.textContent = "";
+      var say = function(msg){ if(errEl){ errEl.textContent = msg; errEl.hidden = !msg; } };
+      if(!/^[0-9]{8,12}$/.test(player)){ say(LANG === "ar" ? "Player ID مش صح — أرقام من 8 لـ12." : "Player ID must be 8-12 digits."); return; }
+      if(!/^[0-9+ ]{8,16}$/.test(phone)){ say(LANG === "ar" ? "رقم الموبايل مش صح." : "Mobile number looks wrong."); return; }
+      if(errEl){ errEl.textContent = ""; errEl.hidden = true; }
       var payload = {
         name: orderForm.querySelector('[name="name"]').value,
         phone: phone, player: player,
@@ -176,12 +177,12 @@
       };
       if(!ORDER_ENDPOINT){
         if(state){ state.textContent = LANG === "ar" ? "استقبال الطلبات مش موصول" : "Order intake is not connected"; state.className = "pill pill--off"; }
-        if(errEl) errEl.textContent = LANG === "ar" ? "مفيش استقبال للطلبات لسه — الطلب مبعوتش." : "No order intake yet — nothing was sent.";
+        say(LANG === "ar" ? "مفيش استقبال للطلبات لسه — الطلب مبعوتش." : "No order intake yet — nothing was sent.");
         return;
       }
       fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
         .then(function(r){ if(!r.ok) throw new Error("bad"); if(state){ state.textContent = LANG === "ar" ? "وصلنا طلبك" : "Order received"; state.className = "pill pill--status s-awaiting_payment"; } })
-        .catch(function(){ if(errEl) errEl.textContent = LANG === "ar" ? "الإرسال فشل — جرّب تاني." : "Sending failed — try again."; });
+        .catch(function(){ say(LANG === "ar" ? "الإرسال فشل — جرّب تاني." : "Sending failed — try again."); });
     });
   }
 
