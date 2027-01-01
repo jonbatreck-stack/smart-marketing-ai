@@ -24,11 +24,21 @@
   function meta(slug){
     var a = document.querySelector('[data-add="'+slug+'"]');
     var card = a ? a.closest(".card, .split") : null;
-    var title = card ? (card.querySelector("h3, h1") || {}).textContent : slug;
+    var nm = a ? a.getAttribute("data-name") : "";
+    var pr = a ? a.getAttribute("data-price") : "";
+    var title = nm || (card ? (card.querySelector("h3, h1") || {}).textContent : slug);
     var priceEl = card ? card.querySelector(".price") : null;
     var price = 0;
-    if(priceEl){ var m = priceEl.textContent.match(/(\d+)/); if(m) price = parseInt(m[1],10); }
-    return { t: (title||slug).trim().slice(0,90), p: price };
+    if(pr){ price = parseInt(pr, 10) || 0; }
+    else if(priceEl){ var m = priceEl.textContent.match(/(\d+)/); if(m) price = parseInt(m[1],10); }
+    return { t: String(title || slug).trim().slice(0,90), p: price };
+  }
+  /* an item saved before this fix may carry the slug as its title */
+  function nameOf(k, it){
+    var P = (window.SMA_V2_PRODUCTS || {})[k];
+    if(P){ var n = LANG === "ar" ? P.ar : P.en; if(n) return n; }
+    if(it && it.t && String(it.t).indexOf("demo-") !== 0) return it.t;
+    var m = meta(k); return m.t || (it && it.t) || k;
   }
 
   function renderCart(){
@@ -44,7 +54,7 @@
     var rows = keys.map(function(k){
       var it = c[k];
       return '<div class="cart-line"><div class="cart-line__g">◇</div>'+
-        '<div><div class="cart-line__t">'+it.t+'</div><div class="cart-line__m">'+T.demo+' '+it.p+' EGP</div></div>'+
+        '<div><div class="cart-line__t">'+nameOf(k,it)+'</div><div class="cart-line__m">'+T.demo+' '+it.p+' EGP</div></div>'+
         '<div class="qty"><button data-dec="'+k+'" aria-label="-">−</button><span>'+it.q+'</span><button data-inc="'+k+'" aria-label="+">+</button></div>'+
         '<button class="btn btn--ghost" data-del="'+k+'">'+T.remove+'</button></div>';
     }).join("");
@@ -60,7 +70,7 @@
     if(!keys.length){ host.innerHTML = '<p class="hint">'+T.empty+'</p>'; return; }
     var total = keys.reduce(function(s,k){ return s + c[k].p * c[k].q; }, 0);
     host.innerHTML = keys.map(function(k){
-      return '<div class="cart-line" style="grid-template-columns:1fr auto"><div class="cart-line__t">'+c[k].t+' × '+c[k].q+'</div><div>'+c[k].p*c[k].q+' EGP</div></div>';
+      return '<div class="cart-line" style="grid-template-columns:1fr auto"><div class="cart-line__t">'+nameOf(k,c[k])+' × '+c[k].q+'</div><div>'+c[k].p*c[k].q+' EGP</div></div>';
     }).join("") + '<div class="cart-total"><span>'+T.total+'</span><b>'+total+' EGP</b></div>';
   }
 
