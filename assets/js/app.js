@@ -368,6 +368,21 @@
   function boot(){
     $("#langBtn").addEventListener("click", function(){ setLang(lang==="ar"?"en":"ar"); });
 
+    /* ---------------- theme ---------------- */
+    var themeBtn = $("#themeBtn");
+    if(themeBtn){
+      var syncTheme = function(){
+        themeBtn.setAttribute("aria-pressed", D.documentElement.getAttribute("data-theme")==="light" ? "true" : "false");
+      };
+      syncTheme();
+      themeBtn.addEventListener("click", function(){
+        var nx = D.documentElement.getAttribute("data-theme")==="light" ? "dark" : "light";
+        D.documentElement.setAttribute("data-theme", nx);
+        try{ localStorage.setItem("sma-theme", nx); }catch(e){}
+        syncTheme();
+      });
+    }
+
     var burger = $("#burger"), links = $("#navLinks");
     if(burger){
       burger.addEventListener("click", function(){

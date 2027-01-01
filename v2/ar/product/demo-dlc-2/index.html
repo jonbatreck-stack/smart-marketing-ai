@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement;d.className=d.className.replace("no-js","js");var t="dark";try{var s=localStorage.getItem("sma_theme");t=s||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");}catch(e){}d.setAttribute("data-theme",t);})();</script>
 <title>إضافة موسمية — Smart Marketing AI</title>
 <meta name="description" content="منتج تجريبي للعرض. مفيش محتوى حقيقي ولا تسليم.">
 <link rel="canonical" href="https://smart-marketing-ai.pages.dev/v2/ar/product/demo-dlc-2/">
@@ -13,7 +14,8 @@
 <meta property="og:title" content="إضافة موسمية — Smart Marketing AI">
 <meta property="og:description" content="منتج تجريبي للعرض. مفيش محتوى حقيقي ولا تسليم.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#05060A">
+<meta name="theme-color" content="#05060A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/smart-marketing-ai/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,14 +27,17 @@
 <header class="nav">
   <div class="nav__in">
     <a class="brand" href="/smart-marketing-ai/v2/ar/"><span class="brand__m">◇</span><span>SMART <b>MARKETING</b> <i>AI</i></span></a>
-    <nav class="nav__links"><a href="/smart-marketing-ai/v2/ar/">الرئيسية</a><a href="/smart-marketing-ai/v2/ar/gaming/">منتجات الألعاب</a><a href="/smart-marketing-ai/v2/ar/topup/">شحن الألعاب</a><a href="/smart-marketing-ai/v2/ar/services/social/">الخدمات</a><a href="/smart-marketing-ai/v2/ar/portfolio/">أعمالنا</a><a href="/smart-marketing-ai/v2/ar/about/">من نحن</a></nav>
+    <nav class="tabs" aria-label="التنقل الرئيسي"><ul class="tabs__l"><li><a class="tab is-on" href="/smart-marketing-ai/v2/ar/gaming/" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="9" rx="4"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.4" r=".9" fill="currentColor" stroke="none"/></svg><span>المنصة</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/services/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 20 8l-8 4.5L4 8Z"/><path d="M4 12.5 12 17l8-4.5"/></svg><span>الخدمات</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/portfolio/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 10.5h17M9 5.5V4h6v1.5"/></svg><span>أعمالنا</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/account/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>حسابي</span></a></li><li><a class="tab" href="/smart-marketing-ai/v2/ar/support/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg><span>الدعم</span></a></li></ul></nav>
     <div class="nav__end">
-      <a class="lang" href="/smart-marketing-ai/v2/en/product/demo-dlc-2/" hreflang="en">English</a>
-      <a class="icon-btn" href="/smart-marketing-ai/v2/ar/cart/" aria-label="السلة">السلة<span class="cart-count" data-cart-count></span></a>
+      <button class="icon-btn icon-btn--sq theme-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الليلي أو النهاري" aria-pressed="false" title="تبديل الوضع الليلي أو النهاري"><svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+      <a class="icon-btn lang" href="/smart-marketing-ai/v2/en/product/demo-dlc-2/" hreflang="en" aria-label="تغيير اللغة" title="تغيير اللغة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 2.4 14.6 0 17M12 3.5c-2.4 2.4-2.4 14.6 0 17"/></svg><span>English</span></a>
+      <a class="icon-btn" href="/smart-marketing-ai/v2/ar/cart/" aria-label="السلة" title="السلة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h3l2 11h9l2-8H7"/><circle cx="10" cy="20" r="1.3" fill="currentColor" stroke="none"/><circle cx="17.5" cy="20" r="1.3" fill="currentColor" stroke="none"/></svg><span class="cart-count" data-cart-count></span></a>
+      <details class="menu"><summary aria-label="القائمة" title="القائمة"><svg class="ico i-burger" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><div class="menu__panel"><h4>المنصة</h4><a href="/smart-marketing-ai/v2/ar/gaming/">منتجات الألعاب</a><a href="/smart-marketing-ai/v2/ar/topup/">شحن الألعاب</a><a href="/smart-marketing-ai/v2/ar/cart/">السلة</a><a href="/smart-marketing-ai/v2/ar/track/">تتبع طلب</a><h4>الخدمات</h4><a href="/smart-marketing-ai/v2/ar/services/">الخدمات</a><a href="/smart-marketing-ai/v2/ar/services/strategy/">استراتيجية التسويق الرقمي</a><a href="/smart-marketing-ai/v2/ar/services/social/">إدارة وسائل التواصل</a><a href="/smart-marketing-ai/v2/ar/services/content/">صناعة المحتوى</a><a href="/smart-marketing-ai/v2/ar/services/design/">التصميم الجرافيكي</a><a href="/smart-marketing-ai/v2/ar/services/branding/">الهوية والعلامة التجارية</a><a href="/smart-marketing-ai/v2/ar/services/seo/">تحسين محركات البحث</a><a href="/smart-marketing-ai/v2/ar/services/ads/">استراتيجية الإعلانات</a><a href="/smart-marketing-ai/v2/ar/services/web/">تصميم المواقع</a><a href="/smart-marketing-ai/v2/ar/services/analytics/">تحليلات التسويق</a><a href="/smart-marketing-ai/v2/ar/services/ai/">التسويق بالذكاء الاصطناعي</a><h4>الشركة</h4><a href="/smart-marketing-ai/v2/ar/about/">من نحن</a><a href="/smart-marketing-ai/v2/ar/portfolio/">أعمالنا</a><a href="/smart-marketing-ai/v2/ar/contact/">تواصل</a><a href="/smart-marketing-ai/v2/ar/faq/">أسئلة شائعة</a><h4>حسابي</h4><a href="/smart-marketing-ai/v2/ar/account/">حسابي</a><a href="/smart-marketing-ai/v2/ar/account/orders/">سجل الطلبات</a><a href="/smart-marketing-ai/v2/ar/account/refunds/">طلبات الاسترجاع</a><h4>الدعم</h4><a href="/smart-marketing-ai/v2/ar/support/">الدعم</a><h4>قانوني</h4><a href="/smart-marketing-ai/v2/ar/legal/privacy/">سياسة الخصوصية</a><a href="/smart-marketing-ai/v2/ar/legal/terms/">الشروط والأحكام</a><a href="/smart-marketing-ai/v2/ar/legal/refunds/">سياسة الاسترجاع</a></div></details>
     </div>
   </div>
 </header>
 <main id="main">
+<div class="wrap"><a class="back" href="/smart-marketing-ai/v2/ar/gaming/"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg><span>رجوع</span></a></div>
 <section class="pagehead"><div class="wrap">
   <p class="eyebrow"><span>10</span></p>
   <h1>إضافة موسمية</h1>

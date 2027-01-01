@@ -6,6 +6,24 @@
     ? {empty:"السلة فاضية.", remove:"احذف", total:"الإجمالي", demo:"سعر تجريبي", notConn:"الدفع مش موصول — محتاج مزوّد دفع معتمد.", toCheckout:"كمّل الطلب", cont:"تصفح المنتجات", item:"منتج"}
     : {empty:"Your cart is empty.", remove:"Remove", total:"Subtotal", demo:"Demo price", notConn:"Payment is not connected — it needs an approved provider.", toCheckout:"Continue", cont:"Browse products", item:"item"};
 
+  /* ---------- theme ---------- */
+  function syncTheme(){
+    var b = document.querySelector("[data-theme-toggle]"); if(!b) return;
+    b.setAttribute("aria-pressed", document.documentElement.getAttribute("data-theme") === "light" ? "true" : "false");
+  }
+  document.addEventListener("click", function(e){
+    var tb = e.target.closest("[data-theme-toggle]");
+    if(tb){
+      var nx = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", nx);
+      try{ localStorage.setItem("sma_theme", nx); }catch(err){}
+      syncTheme(); return;
+    }
+    var inMenu = e.target.closest(".menu__panel a");
+    if(inMenu){ var d = document.querySelector(".menu[open]"); if(d) d.open = false; }
+  });
+  syncTheme();
+
   var PRODUCTS = {};
   document.querySelectorAll("[data-add]").forEach(function(b){ PRODUCTS[b.getAttribute("data-add")] = true; });
 
